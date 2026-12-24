@@ -1,0 +1,890 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a100c">
+  <title>Contact Us | GenZ Resto Café</title>
+
+  <style>
+    :root {
+      --bg: #1a100c;
+      --panel: #281b15;
+      --cream: #fff3e3;
+      --muted: #d3bba9;
+      --orange: #ff934d;
+      --line: #ffffff20;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--cream);
+      font-family: Arial, sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    img { display: block; width: 100%; }
+    [hidden] { display: none !important; }
+
+    a:focus-visible, button:focus-visible,
+    input:focus-visible, select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 4px;
+    }
+
+    /* ===== SAME HEADER AS THE HOMEPAGE ===== */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(26, 16, 12, .97);
+      border-bottom: 1px solid #ff934d35;
+      backdrop-filter: blur(16px);
+    }
+
+    .header-inner {
+      max-width: 1440px;
+      min-height: 78px;
+      margin: auto;
+      padding: 10px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .brand-name {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: -2.5px;
+    }
+
+    .brand-name span { color: var(--orange); }
+
+    .brand-sub {
+      margin-top: 4px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2.7px;
+      color: #ffb77f;
+    }
+
+    .desktop-nav, .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .desktop-nav a {
+      padding: 12px 17px;
+      border-radius: 30px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .desktop-nav a:hover,
+    .desktop-nav a[aria-current="page"] {
+      background: #ff934d20;
+      color: var(--orange);
+    }
+
+    .primary-btn, .order-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 13px 22px;
+      border: 0;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #ffb77f, #ff934d);
+      color: #251208;
+      font-weight: 800;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .primary-btn:hover, .order-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px #ff934d40;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border: 1px solid #ff934d55;
+      border-radius: 14px;
+      background: var(--panel);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .menu-toggle span {
+      width: 21px;
+      height: 2px;
+      border-radius: 3px;
+      background: var(--cream);
+      transition: transform .2s, opacity .2s;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .mobile-nav {
+      padding: 4px 4% 16px;
+      border-top: 1px solid var(--line);
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    .mobile-nav a {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px 18px;
+      margin-top: 8px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .mobile-nav a[aria-current="page"] {
+      color: var(--orange);
+      border-color: #ff934d66;
+    }
+
+    /* ===== ANIMATED CONTACT BANNER ===== */
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      min-height: 420px;
+      padding: 70px 6%;
+      background: #382216;
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+      animation: slowZoom 20s ease-in-out infinite alternate;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(0deg, var(--bg), transparent 35%),
+        linear-gradient(90deg, #1a100cf5, #1a100caa 55%, #1a100c22);
+    }
+
+    .hero-content {
+      max-width: 700px;
+      animation: appear .8s ease both;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 9px 16px;
+      border: 1px solid #ff934d80;
+      border-radius: 50px;
+      color: #ffc18d;
+      background: #1a100c88;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    .hero h1 {
+      margin: 20px 0;
+      font-family: Georgia, serif;
+      font-size: clamp(58px, 8vw, 112px);
+      line-height: .98;
+      letter-spacing: -.055em;
+    }
+
+    .accent { color: var(--orange); }
+
+    .hero p {
+      max-width: 500px;
+      margin-bottom: 24px;
+      color: #f1ddcb;
+      font-size: 19px;
+      line-height: 1.55;
+    }
+
+    /* ===== CONTACT CARDS ===== */
+
+    .section {
+      max-width: 1320px;
+      margin: auto;
+      padding: 48px 6%;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-heading h2, .form-intro h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.08;
+      letter-spacing: -.04em;
+      margin: 10px 0;
+    }
+
+    .section-heading p, .form-intro p {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: linear-gradient(145deg, #352319, var(--panel));
+      transition: transform .25s, border-color .25s;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-5px);
+      border-color: #ff934d88;
+    }
+
+    .icon-box {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      margin-bottom: 18px;
+      border: 1px solid #ff934d35;
+      border-radius: 16px;
+      background: #ff934d15;
+      color: var(--orange);
+    }
+
+    .icon-box svg {
+      width: 25px;
+      height: 25px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .contact-card h3 {
+      margin-bottom: 8px;
+      font-size: 21px;
+    }
+
+    .contact-card p {
+      flex: 1;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .contact-link {
+      border: 0;
+      padding: 8px 0;
+      background: none;
+      color: var(--orange);
+      font-weight: 700;
+      text-align: left;
+    }
+
+    /* ===== ENQUIRY FORM ===== */
+
+    .form-panel {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      overflow: hidden;
+      border: 1px solid #ff934d35;
+      border-radius: 28px;
+      background: var(--panel);
+      scroll-margin-top: 90px;
+    }
+
+    .form-intro {
+      padding: clamp(26px, 4vw, 52px);
+      background:
+        linear-gradient(160deg, #26150be8, #1a100cf5),
+        url("https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=85")
+        center / cover;
+    }
+
+    .form-intro h2 { margin: 18px 0; }
+
+    .service-list {
+      display: grid;
+      gap: 0;
+      margin-top: 24px;
+    }
+
+    .service-list div {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-weight: 600;
+    }
+
+    .service-list span { color: var(--orange); }
+
+    .enquiry-form {
+      padding: clamp(24px, 4vw, 48px);
+    }
+
+    .enquiry-form h2 {
+      margin-bottom: 22px;
+      font-size: 28px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field { margin-bottom: 17px; }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      min-width: 0;
+      padding: 14px;
+      border: 1px solid #ffffff30;
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--cream);
+      font-size: 16px;
+    }
+
+    input::placeholder, textarea::placeholder { color: #b49b8a; }
+    textarea { min-height: 120px; resize: vertical; }
+    .enquiry-form .primary-btn { width: 100%; }
+
+    .form-note {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    /* ===== FAQ AND FOOTER ===== */
+
+    .faq {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    details {
+      margin-bottom: 12px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel);
+    }
+
+    summary {
+      cursor: pointer;
+      color: var(--cream);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    details[open] summary { color: var(--orange); }
+
+    details p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    footer {
+      padding: 30px 6%;
+      border-top: 1px solid var(--line);
+      background: #120b08;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    footer strong { color: var(--orange); }
+    footer p { margin: 8px 0; }
+
+    /* ===== ANIMATIONS ===== */
+
+    @keyframes slowZoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== MOBILE AND TABLET ===== */
+
+    @media (max-width: 900px) {
+      .desktop-nav { display: none; }
+      .menu-toggle { display: flex; }
+
+      .header-inner {
+        min-height: 68px;
+        padding: 8px 4%;
+        gap: 8px;
+      }
+
+      .brand-name { font-size: 32px; }
+      .brand-sub { font-size: 8px; letter-spacing: 2px; }
+
+      .order-btn {
+        min-height: 44px;
+        padding: 10px 15px;
+        font-size: 14px;
+        border-radius: 13px;
+      }
+
+      .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .section { padding: 38px 4%; }
+      .form-panel { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        min-height: 370px;
+        align-items: flex-end;
+        padding: 40px 5% 30px;
+      }
+
+      .hero-photo { object-position: 60% center; }
+
+      .hero::after {
+        background: linear-gradient(
+          0deg, #1a100c 0%, #1a100ce8 32%,
+          #1a100c66 75%, #1a100c22 100%
+        );
+      }
+
+      .hero h1 { font-size: clamp(52px, 13vw, 74px); }
+      .hero p { font-size: 16px; }
+      .contact-grid { gap: 10px; }
+      .contact-card { padding: 16px 13px; border-radius: 17px; }
+      .contact-card h3 { font-size: 17px; }
+      .contact-card p { font-size: 13px; }
+      .contact-link { font-size: 14px; }
+      .icon-box { width: 42px; height: 42px; margin-bottom: 12px; }
+      .field-row { grid-template-columns: 1fr; gap: 0; }
+      .form-panel { border-radius: 20px; }
+      .form-intro, .enquiry-form { padding: 22px 18px; }
+    }
+
+    @media (min-width: 901px) {
+      .mobile-nav { display: none !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="GenZ Resto Café home">
+        <span class="brand-name">GenZ<span>.</span></span>
+        <span class="brand-sub">RESTO CAFÉ</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Food Menu</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="menu.html" class="order-btn">Order Now ↗</a>
+
+        <button class="menu-toggle" id="menuToggle" type="button"
+          aria-label="Open navigation" aria-expanded="false"
+          aria-controls="mobileNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav"
+      aria-label="Mobile navigation" hidden>
+      <a href="index.html">Home <span>↗</span></a>
+      <a href="menu.html">Food Menu <span>↗</span></a>
+      <a href="about.html">About Us <span>↗</span></a>
+      <a href="contact.html" aria-current="page">Contact Us <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- CONTACT BANNER -->
+    <section class="hero">
+      <img class="hero-photo"
+        src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=2000&amp;q=85"
+        alt="" fetchpriority="high">
+
+      <div class="hero-content">
+        <div class="eyebrow">GenZ Resto Café</div>
+        <h1>Contact <span class="accent">Us.</span></h1>
+        <p>
+          Questions about the menu, a special order or an event?
+          We'd love to hear from you.
+        </p>
+        <a href="#enquiry" class="primary-btn">Send a Message ↓</a>
+      </div>
+    </section>
+
+    <!-- CONTACT OPTIONS -->
+    <section class="section">
+      <div class="section-heading">
+        <div class="eyebrow">Get in touch</div>
+        <h2>Let's <span class="accent">Connect</span></h2>
+        <p>Choose the easiest way to reach our team.</p>
+      </div>
+
+      <div class="contact-grid">
+
+        <article class="contact-card">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a14 14 0 0 1-7-7l2-2Z"/>
+            </svg>
+          </div>
+          <h3>Call Us</h3>
+          <p>Ask about food orders and availability.</p>
+          <button class="contact-link" id="callButton" type="button">Call now →</button>
+        </article>
+
+        <article class="contact-card">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 11.5a9 9 0 0 1-13 8L3 21l1.5-5a9 9 0 1 1 16.5-4.5Z"/>
+              <path d="M8 11h8M8 15h5"/>
+            </svg>
+          </div>
+          <h3>WhatsApp</h3>
+          <p>Send a quick message to our team.</p>
+          <button class="contact-link" id="chatButton" type="button">Chat now →</button>
+        </article>
+
+        <article class="contact-card">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path d="m3 7 9 7 9-7"/>
+            </svg>
+          </div>
+          <h3>Email Us</h3>
+          <p>For feedback and business enquiries.</p>
+          <button class="contact-link" id="emailButton" type="button">Send email →</button>
+        </article>
+
+        <article class="contact-card">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
+              <circle cx="12" cy="10" r="2.5"/>
+            </svg>
+          </div>
+          <h3>Our Area</h3>
+          <p>Pimpri Chinchwad, Pune, Maharashtra.</p>
+          <a class="contact-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=Pimpri+Chinchwad+Pune"
+            target="_blank" rel="noopener noreferrer">View area →</a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ENQUIRY FORM -->
+    <section class="section">
+      <div class="form-panel" id="enquiry">
+
+        <div class="form-intro">
+          <div class="eyebrow">We're listening</div>
+          <h2>Let's talk <span class="accent">food.</span></h2>
+          <p>
+            Planning a party or ordering for a group?
+            Tell us what you need and we'll discuss the details.
+          </p>
+
+          <div class="service-list">
+            <div><span>✦</span> Food orders</div>
+            <div><span>✦</span> Bulk meal enquiries</div>
+            <div><span>✦</span> Party and catering enquiries</div>
+            <div><span>✦</span> Customer feedback</div>
+            <div><span>✦</span> Business partnerships</div>
+          </div>
+        </div>
+
+        <form class="enquiry-form" id="contactForm">
+          <h2>Send an enquiry</h2>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="customerName">Full name</label>
+              <input id="customerName" name="name" type="text"
+                autocomplete="name" placeholder="Your name" required>
+            </div>
+
+            <div class="field">
+              <label for="customerPhone">Mobile number</label>
+              <input id="customerPhone" name="phone" type="tel"
+                autocomplete="tel" inputmode="tel"
+                placeholder="Your mobile number" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="customerEmail">Email (optional)</label>
+            <input id="customerEmail" type="email" name="email"
+              autocomplete="email" placeholder="you@example.com">
+          </div>
+
+          <div class="field">
+            <label for="subject">Enquiry type</label>
+            <select id="subject" name="subject" required>
+              <option value="">Select an enquiry</option>
+              <option>Food order</option>
+              <option>Bulk order</option>
+              <option>Party catering</option>
+              <option>Delivery enquiry</option>
+              <option>Customer feedback</option>
+              <option>Business partnership</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">Your message</label>
+            <textarea id="message" name="message"
+              placeholder="Tell us how we can help..." required></textarea>
+          </div>
+
+          <button type="submit" class="primary-btn">
+            Send via WhatsApp ↗
+          </button>
+
+          <p class="form-note" id="formStatus" role="status">
+            WhatsApp will open with your message ready to send.
+          </p>
+        </form>
+
+      </div>
+    </section>
+
+    <!-- FREQUENTLY ASKED QUESTIONS -->
+    <section class="section faq">
+      <div class="section-heading">
+        <div class="eyebrow">Quick answers</div>
+        <h2>Common <span class="accent">Questions</span></h2>
+      </div>
+
+      <details>
+        <summary>How do I place an order?</summary>
+        <p>Browse our food menu or send us a WhatsApp enquiry.</p>
+      </details>
+
+      <details>
+        <summary>Can I enquire about a bulk order?</summary>
+        <p>Yes. Select Bulk order in the enquiry form and include the quantity and date you need.</p>
+      </details>
+
+      <details>
+        <summary>How can I check delivery availability?</summary>
+        <p>Send us your area and the items you want to order so our team can check.</p>
+      </details>
+
+      <details>
+        <summary>How can I share feedback?</summary>
+        <p>Choose Customer feedback in the form and tell us about your experience.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <strong>GenZ Resto Café</strong>
+    <p>Eat. Sip. Vibe.</p>
+    <p>© <span id="year"></span> GenZ Resto Café</p>
+  </footer>
+
+  <script>
+    // ADD YOUR BUSINESS DETAILS HERE.
+    // WhatsApp number: country code + number, digits only.
+    // Example format for India: 91 followed by 10 digits.
+    const BUSINESS_NUMBER = "";
+    const BUSINESS_EMAIL = "";
+
+    // MOBILE HEADER
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileNav = document.getElementById("mobileNav");
+
+    function closeMenu() {
+      mobileNav.hidden = true;
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+    }
+
+    menuToggle.addEventListener("click", function () {
+      if (!mobileNav.hidden) {
+        closeMenu();
+      } else {
+        mobileNav.hidden = false;
+        menuToggle.setAttribute("aria-expanded", "true");
+        menuToggle.setAttribute("aria-label", "Close navigation");
+      }
+    });
+
+    mobileNav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("click", function (event) {
+      if (!event.target.closest(".site-header")) closeMenu();
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !mobileNav.hidden) {
+        closeMenu();
+        menuToggle.focus();
+      }
+    });
+
+    window.matchMedia("(min-width: 901px)")
+      .addEventListener("change", closeMenu);
+
+    // CONTACT BUTTONS
+    function numberReady() {
+      if (!/^[1-9][0-9]{7,14}$/.test(BUSINESS_NUMBER)) {
+        alert("9284027564");
+        return false;
+      }
+      return true;
+    }
+
+    function openWhatsApp(message) {
+      if (!numberReady()) return;
+      const url = "https://wa.me/" + BUSINESS_NUMBER +
+        "?text=" + encodeURIComponent(message);
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    document.getElementById("callButton")
+      .addEventListener("click", function () {
+        if (numberReady()) {
+          window.location.href = "tel:+" + BUSINESS_NUMBER;
+        }
+      });
+
+    document.getElementById("chatButton")
+      .addEventListener("click", function () {
+        openWhatsApp("Hello GenZ Resto Café, I have an enquiry.");
+      });
+
+    document.getElementById("emailButton")
+      .addEventListener("click", function () {
+        if (!BUSINESS_EMAIL) {
+          alert("Add your business email in BUSINESS_EMAIL first.");
+          return;
+        }
+        window.location.href = "mailto:" + BUSINESS_EMAIL +
+          "?subject=" + encodeURIComponent("GenZ Resto Café enquiry");
+      });
+
+    // WHATSAPP ENQUIRY FORM
+    document.getElementById("contactForm")
+      .addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const data = new FormData(event.currentTarget);
+        const message =
+`GENZ RESTO CAFÉ — NEW ENQUIRY
+
+Name: ${data.get("name")}
+Mobile: ${data.get("phone")}
+Email: ${data.get("email") || "Not provided"}
+Enquiry: ${data.get("subject")}
+
+Message:
+${data.get("message")}`;
+
+        openWhatsApp(message);
+      });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>

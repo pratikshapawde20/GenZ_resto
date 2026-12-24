@@ -4,106 +4,848 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GenZ Resto Café</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <meta name="theme-color" content="#1a100c">
+  <title>GenZ Resto Café | Eat. Sip. Vibe.</title>
+
+  <style>
+    :root {
+      --bg: #1a100c;
+      --panel: #281b15;
+      --cream: #fff3e3;
+      --muted: #d3bba9;
+      --orange: #ff934d;
+      --line: #ffffff20;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--cream);
+      font-family: Arial, sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    img { display: block; width: 100%; }
+    [hidden] { display: none !important; }
+
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 4px;
+    }
+
+    /* ===== HEADER ===== */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(26, 16, 12, .97);
+      border-bottom: 1px solid #ff934d35;
+      backdrop-filter: blur(16px);
+    }
+
+    .header-inner {
+      max-width: 1440px;
+      min-height: 78px;
+      margin: auto;
+      padding: 10px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .brand-name {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: -2.5px;
+    }
+
+    .brand-name span { color: var(--orange); }
+
+    .brand-sub {
+      margin-top: 4px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2.7px;
+      color: #ffb77f;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .desktop-nav a {
+      padding: 12px 17px;
+      border-radius: 30px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .desktop-nav a:hover,
+    .desktop-nav a[aria-current="page"] {
+      background: #ff934d20;
+      color: var(--orange);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .order-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--orange);
+      color: #251208;
+      border-radius: 15px;
+      padding: 14px 22px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border: 1px solid #ff934d55;
+      border-radius: 14px;
+      background: var(--panel);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .menu-toggle span {
+      width: 21px;
+      height: 2px;
+      border-radius: 3px;
+      background: var(--cream);
+      transition: transform .2s, opacity .2s;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .mobile-nav {
+      padding: 4px 4% 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .mobile-nav a {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px 18px;
+      margin-top: 8px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .mobile-nav a[aria-current="page"] {
+      color: var(--orange);
+      border-color: #ff934d66;
+    }
+
+    /* ===== MAIN FOOD BANNER ===== */
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: min(680px, 78vh);
+      display: flex;
+      align-items: center;
+      padding: 80px 6%;
+      background: #382216;
+    }
+
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: -2;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(0deg, #1a100c 0%, transparent 30%),
+        linear-gradient(90deg, #1a100cf5 0%, #1a100cb5 43%, #1a100c20 100%);
+    }
+
+    .hero-content {
+      max-width: 780px;
+      animation: appear .7s ease both;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: #ffc18d;
+      border: 1px solid #ff934d80;
+      border-radius: 50px;
+      padding: 9px 16px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      background: #1a100c77;
+    }
+
+    .hero h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(60px, 8.5vw, 126px);
+      line-height: .96;
+      letter-spacing: -.055em;
+      margin: 24px 0;
+    }
+
+    .hero h1 span { color: var(--orange); }
+
+    .hero p {
+      max-width: 490px;
+      color: #f1ddcb;
+      font-size: clamp(17px, 1.8vw, 22px);
+      line-height: 1.55;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .primary-btn, .outline-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 14px 24px;
+      border-radius: 16px;
+      font-weight: 800;
+      transition: transform .2s, background .2s;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, #ffb77f, #ff934d);
+      color: #241208;
+      box-shadow: 0 8px 24px #ff934d33;
+    }
+
+    .outline-btn {
+      border: 1px solid #fff3e380;
+      background: #1a100c88;
+      color: var(--cream);
+    }
+
+    .primary-btn:hover, .outline-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    /* ===== BRAND STRIP ===== */
+
+    .brand-strip {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px 35px;
+      padding: 20px 5%;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .brand-strip span::before {
+      content: "✦";
+      color: var(--orange);
+      margin-right: 9px;
+    }
+
+    /* ===== FOOD GALLERY ===== */
+
+    .section {
+      max-width: 1440px;
+      margin: auto;
+      padding: 65px 6%;
+    }
+
+    .section-kicker {
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .section h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(36px, 5.2vw, 70px);
+      letter-spacing: -.04em;
+      line-height: 1.05;
+      margin: 12px 0;
+    }
+
+    .section h2 span { color: var(--orange); }
+
+    .section-intro {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.5;
+      margin: 0 0 26px;
+    }
+
+    .food-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .food-card {
+      overflow: hidden;
+      border-radius: 23px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      transition: transform .25s, border-color .25s;
+    }
+
+    .food-card:hover {
+      transform: translateY(-5px);
+      border-color: #ff934d88;
+    }
+
+    .food-photo {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #493022;
+    }
+
+    .food-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s;
+    }
+
+    .food-card:hover img { transform: scale(1.05); }
+
+    .food-info { padding: 20px; }
+
+    .food-info h3 {
+      font-family: Georgia, serif;
+      font-size: 27px;
+      margin: 0 0 8px;
+    }
+
+    .food-info p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .gallery-link {
+      display: flex;
+      justify-content: center;
+      margin-top: 28px;
+    }
+
+    /* ===== CAFÉ EXPERIENCE ===== */
+
+    .experience {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      border-radius: 26px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .experience img {
+      height: 100%;
+      min-height: 320px;
+      object-fit: cover;
+    }
+
+    .experience-content {
+      align-self: center;
+      padding: clamp(24px, 4vw, 55px);
+    }
+
+    .experience-content p {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .experience-content .primary-btn { margin-top: 10px; }
+
+    /* ===== FOOTER ===== */
+
+    footer {
+      border-top: 1px solid var(--line);
+      background: #120b08;
+      padding: 38px 6% 24px;
+    }
+
+    .footer-inner {
+      max-width: 1440px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: var(--muted);
+    }
+
+    .copyright {
+      max-width: 1440px;
+      margin: 24px auto 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== MOBILE AND TABLET ===== */
+
+    @media (max-width: 900px) {
+      .desktop-nav { display: none; }
+      .menu-toggle { display: flex; }
+
+      .header-inner {
+        min-height: 68px;
+        padding: 8px 4%;
+        gap: 8px;
+      }
+
+      .brand-name { font-size: 32px; }
+      .brand-sub { font-size: 8px; letter-spacing: 2px; }
+
+      .order-btn {
+        min-height: 44px;
+        padding: 10px 15px;
+        font-size: 14px;
+        border-radius: 13px;
+      }
+
+      .hero {
+        min-height: 510px;
+        padding: 60px 5%;
+      }
+
+      .hero::after {
+        background: linear-gradient(
+          90deg, #1a100ce8, #1a100c85
+        ), linear-gradient(0deg, #1a100c, transparent 40%);
+      }
+
+      .food-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .section { padding: 42px 4%; }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        min-height: 490px;
+        align-items: flex-end;
+        padding: 42px 5% 36px;
+      }
+
+      .hero-image { object-position: 60% center; }
+
+      .hero::after {
+        background: linear-gradient(
+          0deg, #1a100c 0%, #1a100cdd 32%,
+          #1a100c55 75%, #1a100c22 100%
+        );
+      }
+
+      .hero h1 {
+        font-size: clamp(54px, 13vw, 78px);
+        margin: 16px 0;
+      }
+
+      .hero p {
+        font-size: 16px;
+        margin: 12px 0;
+      }
+
+      .hero-actions { margin-top: 20px; gap: 8px; }
+
+      .hero-actions a {
+        padding: 12px 16px;
+        min-height: 48px;
+        font-size: 14px;
+      }
+
+      .brand-strip {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        white-space: nowrap;
+        gap: 20px;
+        padding: 15px 4%;
+        font-size: 12px;
+        scrollbar-width: none;
+      }
+
+      .food-gallery {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 14px;
+        padding: 4px 0 14px;
+        scrollbar-width: thin;
+      }
+
+      .food-card {
+        flex: 0 0 82%;
+        scroll-snap-align: start;
+      }
+
+      .food-info { padding: 16px; }
+      .food-info h3 { font-size: 24px; }
+
+      .experience { grid-template-columns: 1fr; }
+      .experience img { min-height: 0; height: 220px; }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (min-width: 901px) {
+      .mobile-nav { display: none !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <header>
-    <a class="logo" href="#home">GenZ<span>.</span> <small>RESTO CAFÉ</small></a>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="product.html">Full Menu</a>
-      <a href="#cake">Cake</a>
-      <a href="#pizza">Pizza</a>
-    </nav>
-    <button id="motion" type="button" aria-pressed="false">Pause motion</button>
-  </header>
 
-  <main id="home">
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">GENZ RESTO CAFÉ</p>
-        <h1>Good food.<br><span>Great vibes.</span></h1>
-        <p>Fresh coffee, handcrafted cakes and Western favourites.</p>
-        <a class="cta" href="#coffee">Enter the café ↓</a>
+  <!-- RESPONSIVE HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a href="index.html" class="brand" aria-label="GenZ Resto Café home">
+        <span class="brand-name">GenZ<span>.</span></span>
+        <span class="brand-sub">RESTO CAFÉ</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="menu.html">Food Menu</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="menu.html" class="order-btn">Order Now ↗</a>
+
+        <button class="menu-toggle" id="menuToggle"
+          type="button" aria-label="Open navigation"
+          aria-expanded="false" aria-controls="mobileNav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
 
-      <div class="coffee-art" role="img"
-           aria-label="Espresso pouring into a steaming cup">
-        <div class="halo"></div>
-        <div class="spout"></div>
-        <div class="stream"></div>
-        <div class="steam steam1"></div>
-        <div class="steam steam2"></div>
-        <div class="steam steam3"></div>
-        <div class="saucer"></div>
-        <div class="handle"></div>
-        <div class="cup">
-          <div class="coffee-surface"></div>
-          <b>GenZ.</b>
-        </div>
-      </div>
-    </section>
-
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <span>ESPRESSO ✦ CAKE ✦ PIZZA ✦ BURGERS ✦ GOOD VIBES ✦ </span>
-        <span>ESPRESSO ✦ CAKE ✦ PIZZA ✦ BURGERS ✦ GOOD VIBES ✦ </span>
-      </div>
     </div>
 
-    <section class="scene" id="coffee">
-      <div class="scene-copy">
-        <p class="eyebrow">SCENE 01 · COFFEE BAR</p>
-        <h2>From bean to cup.</h2>
-        <p>Bold espresso, creamy lattes and a fresh brew for every mood.</p>
-      </div>
-      <div class="coffee-orbit" aria-hidden="true">
-        <div class="orbit-ring"></div>
-        <div class="latte">☕</div>
-        <span class="spark s1">✦</span>
-        <span class="spark s2">✧</span>
-        <span class="spark s3">✦</span>
-      </div>
-    </section>
+    <nav class="mobile-nav" id="mobileNav"
+      aria-label="Mobile navigation" hidden>
+      <a href="index.html" aria-current="page">Home <span>↗</span></a>
+      <a href="menu.html">Food Menu <span>↗</span></a>
+      <a href="about.html">About Us <span>↗</span></a>
+      <a href="contact.html">Contact Us <span>↗</span></a>
+    </nav>
+  </header>
 
-    <section class="scene cake-scene" id="cake">
-      <div class="scene-copy">
-        <p class="eyebrow">SCENE 02 · THE BAKERY</p>
-        <h2>Watch us make cake.</h2>
-        <p>Layers of chocolate sponge, silky cream and a glossy chocolate finish.</p>
-      </div>
-      <div class="cake-art" role="img"
-           aria-label="A cake being assembled, frosted and decorated">
-        <div class="cake-plate"></div>
-        <div class="layer layer1"></div>
-        <div class="layer filling fill1"></div>
-        <div class="layer layer2"></div>
-        <div class="layer filling fill2"></div>
-        <div class="layer layer3"></div>
-        <div class="frosting"></div>
-        <div class="drip drip1"></div>
-        <div class="drip drip2"></div>
-        <div class="cherry"></div>
-        <div class="cake-spark">✦</div>
-      </div>
-    </section>
+  <main>
 
-    <section class="scene" id="pizza">
-      <div class="scene-copy">
-        <p class="eyebrow">SCENE 03 · THE OVEN</p>
-        <h2>Hot out of the oven.</h2>
-        <p>Golden crust, melted cheese and your favourite toppings.</p>
-      </div>
-      <div class="pizza-art" aria-hidden="true">
-        <div class="pizza">
-          <i></i><i></i><i></i><i></i><i></i><i></i>
+    <!-- HERO IMAGE AND HEADLINE -->
+    <section class="hero">
+      <img class="hero-image"
+        src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=2200&amp;q=85"
+        alt="A table filled with freshly prepared dishes"
+        fetchpriority="high">
+
+      <div class="hero-content">
+        <div class="eyebrow">Welcome to GenZ Resto Café</div>
+
+        <h1>Big flavours.<br><span>Good vibes.</span></h1>
+
+        <p>
+          From cheesy pizza to rich coffee and delicious desserts,
+          find your next favourite at GenZ.
+        </p>
+
+        <div class="hero-actions">
+          <a class="primary-btn" href="menu.html">
+            Explore Menu →
+          </a>
+          <a class="outline-btn" href="#foodGallery">
+            Discover Food ↓
+          </a>
         </div>
       </div>
     </section>
+
+    <div class="brand-strip">
+      <span>Freshly prepared</span>
+      <span>Veg &amp; non-veg</span>
+      <span>Food &amp; coffee</span>
+      <span>Made for food lovers</span>
+    </div>
+
+    <!-- FOOD IMAGE GALLERY -->
+    <section class="section" id="foodGallery">
+      <div class="section-kicker">Explore our kitchen</div>
+      <h2>Find your <span>favourite.</span></h2>
+      <p class="section-intro">
+        Explore the food and drinks at GenZ Resto Café.
+      </p>
+
+      <div class="food-gallery">
+
+        <a class="food-card" href="menu.html">
+          <div class="food-photo">
+            <img
+              src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+              alt="Freshly baked pizza" loading="lazy">
+          </div>
+          <div class="food-info">
+            <h3>Pizza</h3>
+            <p>Golden crust, melted cheese and delicious toppings.</p>
+          </div>
+        </a>
+
+        <a class="food-card" href="menu.html">
+          <div class="food-photo">
+            <img
+              src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+              alt="Juicy burger with cheese" loading="lazy">
+          </div>
+          <div class="food-info">
+            <h3>Burgers</h3>
+            <p>Big bites packed with flavour.</p>
+          </div>
+        </a>
+
+        <a class="food-card" href="menu.html">
+          <div class="food-photo">
+            <img
+              src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+              alt="Pasta with fresh herbs" loading="lazy">
+          </div>
+          <div class="food-info">
+            <h3>Pasta</h3>
+            <p>Comfort food with rich sauces and herbs.</p>
+          </div>
+        </a>
+
+        <a class="food-card" href="menu.html">
+          <div class="food-photo">
+            <img
+              src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+              alt="A cup of freshly brewed coffee" loading="lazy">
+          </div>
+          <div class="food-info">
+            <h3>Coffee</h3>
+            <p>Rich aroma and a smooth, satisfying sip.</p>
+          </div>
+        </a>
+
+        <a class="food-card" href="menu.html">
+          <div class="food-photo">
+            <img
+              src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+              alt="Chocolate cake with layers of frosting" loading="lazy">
+          </div>
+          <div class="food-info">
+            <h3>Desserts</h3>
+            <p>A sweet finish to your meal.</p>
+          </div>
+        </a>
+
+        <a class="food-card" href="menu.html">
+          <div class="food-photo">
+            <img
+              src="https://images.unsplash.com/photo-1513558161293-cdaf765edfd7?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+              alt="Colourful refreshing drinks" loading="lazy">
+          </div>
+          <div class="food-info">
+            <h3>Coolers</h3>
+            <p>Refreshing drinks for every mood.</p>
+          </div>
+        </a>
+
+      </div>
+
+      <div class="gallery-link">
+        <a class="primary-btn" href="menu.html">View Full Menu →</a>
+      </div>
+    </section>
+
+    <!-- CAFÉ EXPERIENCE -->
+    <section class="section">
+      <div class="experience">
+
+        <img
+          src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+          alt="Warm and welcoming restaurant interior"
+          loading="lazy">
+
+        <div class="experience-content">
+          <div class="section-kicker">The GenZ experience</div>
+          <h2>Come hungry.<br><span>Leave happy.</span></h2>
+          <p>
+            Good food, great conversations and a welcoming vibe.
+            Get to know GenZ Resto Café.
+          </p>
+          <a href="about.html" class="primary-btn">About Us →</a>
+        </div>
+
+      </div>
+    </section>
+
   </main>
 
-  <footer>© GenZ Resto Café · Eat. Sip. Vibe.</footer>
+  <footer>
+    <div class="footer-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-name">GenZ<span>.</span></span>
+        <span class="brand-sub">RESTO CAFÉ</span>
+      </a>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+
+    <p class="copyright">
+      © <span id="year"></span> GenZ Resto Café. Eat. Sip. Vibe.
+    </p>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileNav = document.getElementById("mobileNav");
+
+    function closeMenu() {
+      mobileNav.hidden = true;
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+    }
+
+    menuToggle.addEventListener("click", function () {
+      if (!mobileNav.hidden) {
+        closeMenu();
+      } else {
+        mobileNav.hidden = false;
+        menuToggle.setAttribute("aria-expanded", "true");
+        menuToggle.setAttribute("aria-label", "Close navigation");
+      }
+    });
+
+    mobileNav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("click", function (event) {
+      if (!event.target.closest(".site-header")) closeMenu();
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !mobileNav.hidden) {
+        closeMenu();
+        menuToggle.focus();
+      }
+    });
+
+    window.matchMedia("(min-width: 901px)")
+      .addEventListener("change", closeMenu);
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    // If a food photo fails, try a second image URL once.
+    const backupImage =
+      "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=80";
+
+    document.querySelectorAll("img").forEach(function (img) {
+      function useBackup() {
+        if (img.dataset.backupUsed) return;
+        img.dataset.backupUsed = "true";
+        img.src = backupImage;
+        img.alt = "Food and café photography";
+      }
+
+      img.addEventListener("error", useBackup);
+
+      if (img.complete && img.naturalWidth === 0) {
+        useBackup();
+      }
+    });
+  </script>
+
 </body>
 </html>

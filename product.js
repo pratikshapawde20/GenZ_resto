@@ -1,9 +1,20 @@
 
 // Each photo uses an online image.
 // You can replace the URL with "assets/images/pizza.jpg" later.
-const photo = id =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=85`;
+const photo = id => {
+  const localImages = {
+    "photo-1521389508051-d7ffb5dc8bbf": "pesto-pasta.jpg",
+    "photo-1510707577719-a56830dbd9b2": "espresso.jpg",
+    "photo-1586788680434-30d324b2d4d4": "red-velvet-cake.jpg",
+    "photo-1513558161293-cdaf765edfd7": "lemon-mint-cooler.jpg"
+  };
 
+  if (localImages[id]) {
+    return `assets/images/${localImages[id]}`;
+  }
+
+  return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=85`;
+};
 const menu = [
   ["Pizza", "Margherita Pizza", 249, "Tomato, mozzarella and basil.", "photo-1574071318508-1cdbab80d002"],
   ["Pizza", "Pepperoni Pizza", 399, "Mozzarella and pepperoni on a crisp crust.", "photo-1628840042765-356cda07504e"],
@@ -253,3 +264,14 @@ document.querySelectorAll("dialog").forEach(dialog => {
 renderCategories();
 renderMenu();
 renderCart();
+
+
+
+
+
+
+
+
+
+
+
