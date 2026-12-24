@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Food Menu | GenZ Resto Café</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #160e0b;
+      color: #fff3e3;
+      font-family: Arial, sans-serif;
+    }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 3px solid #ffb76f;
+      outline-offset: 3px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 5%;
+      background: #160e0bf2;
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid #ffffff20;
+    }
+    .logo { font-size: 30px; font-weight: 900; }
+    .logo span, .price { color: #ff934d; }
+    .logo small { font-size: 10px; letter-spacing: 2px; }
+    .pill {
+      border: 0;
+      border-radius: 50px;
+      background: #ff8a3d;
+      color: #211109;
+      padding: 11px 18px;
+      font-weight: 700;
+    }
+    .banner {
+      padding: 65px 5% 38px;
+      background: radial-gradient(ellipse at 85% 20%, #854020, #160e0b 65%);
+    }
+    .eyebrow {
+      color: #ffad73;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+    h1 {
+      font-size: clamp(48px, 8vw, 110px);
+      letter-spacing: -.06em;
+      line-height: .95;
+      margin: 16px 0;
+    }
+    .banner p { color: #e4c9b5; }
+    .menu-tools { padding: 10px 5% 20px; }
+    #search {
+      width: 100%;
+      max-width: 500px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid #ffffff30;
+      background: #291b15;
+      color: white;
+    }
+    #categories {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      padding: 20px 0 8px;
+    }
+    .category {
+      flex: 0 0 auto;
+      border: 1px solid #ffffff30;
+      background: #291b15;
+      color: #fff3e3;
+      padding: 10px 17px;
+      border-radius: 30px;
+      transition: background .2s, transform .2s;
+    }
+    .category.active {
+      background: #ff8a3d;
+      color: #211109;
+      border-color: #ff8a3d;
+    }
+    .category:hover { transform: translateY(-2px); }
+    #menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 22px;
+      padding: 10px 5% 60px;
+    }
+    .food-card {
+      overflow: hidden;
+      border: 1px solid #ffffff20;
+      border-radius: 22px;
+      background: #281b15;
+      transition: transform .3s, box-shadow .3s;
+      animation: appear .45s both;
+    }
+    .food-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 14px 35px #0006;
+    }
+    .food-open {
+      display: block;
+      width: 100%;
+      padding: 0;
+      text-align: left;
+      color: inherit;
+      border: 0;
+      background: none;
+    }
+    .photo {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: #4b2b1b;
+    }
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .55s;
+    }
+    .food-open:hover img { transform: scale(1.09); }
+    .food-info { padding: 18px; }
+    .food-info h2 { font-size: 22px; margin: 8px 0; }
+    .food-info p { color: #d3bba9; line-height: 1.45; }
+    .tag { color: #ffad73; font-size: 12px; }
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .price { font-size: 23px; font-weight: 800; }
+    .view { font-size: 13px; color: #ffb77f; }
+    dialog {
+      width: min(480px, 92vw);
+      max-height: 90vh;
+      padding: 0;
+      border: 1px solid #ffffff30;
+      border-radius: 24px;
+      background: #281b15;
+      color: #fff3e3;
+      box-shadow: 0 25px 80px #0009;
+    }
+    dialog[open] { animation: pop .35s ease both; }
+    dialog::backdrop { background: #000b; backdrop-filter: blur(5px); }
+    .close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 50%;
+      background: #160e0be8;
+      color: white;
+      font-size: 24px;
+    }
+    .detail-photo { aspect-ratio: 16 / 10; }
+    .detail-photo img { animation: zoomIn .6s ease both; }
+    .detail-body, .cart-body { padding: 22px; }
+    .detail-body h2, .cart-body h2 { margin: 8px 0 12px; }
+    .detail-body p { color: #d3bba9; line-height: 1.5; }
+    .quantity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .quantity button {
+      border: 1px solid #ffffff40;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      background: #39261b;
+      color: white;
+    }
+    .wide { width: 100%; }
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid #ffffff20;
+    }
+    .remove {
+      background: none;
+      border: 0;
+      color: #ffad73;
+      text-decoration: underline;
+    }
+    #notice { color: #ffbd87; min-height: 20px; }
+    footer { text-align: center; padding: 25px; color: #c4aa96; }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pop {
+      from { opacity: 0; transform: translateY(35px) scale(.94); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes zoomIn {
+      from { transform: scale(1.18); }
+      to { transform: scale(1); }
+    }
+    @media (max-width: 540px) {
+      #menu { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .food-info { padding: 12px; }
+      .food-info h2 { font-size: 17px; }
+      .food-info p { font-size: 13px; }
+      .card-bottom { flex-wrap: wrap; }
+      .price { font-size: 19px; }
+      .logo small { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+  <script src="product.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">GenZ<span>.</span> <small>RESTO CAFÉ</small></a>
+    <a href="index.html">Home</a>
+    <button class="pill" id="openCart">Cart (<span id="cartCount">0</span>)</button>
+  </header>
+
+  <main>
+    <section class="banner">
+      <div class="eyebrow">THE GENZ KITCHEN</div>
+      <h1>Find your<br>favourite bite.</h1>
+      <p>Pizza, burgers, pasta, coffee, cakes and more.</p>
+    </section>
+
+    <section class="menu-tools" aria-label="Menu filters">
+      <input id="search" type="search" placeholder="Search food..."
+             aria-label="Search food">
+      <div id="categories"></div>
+    </section>
+
+    <section id="menu" aria-label="Food menu"></section>
+  </main>
+
+  <dialog id="detail">
+    <button class="close" data-close="detail" aria-label="Close dish">×</button>
+    <div id="detailContent"></div>
+  </dialog>
+
+  <dialog id="cart">
+    <button class="close" data-close="cart" aria-label="Close cart">×</button>
+    <div class="cart-body">
+      <h2>Your cart</h2>
+      <div id="cartItems"></div>
+      <h3 id="total"></h3>
+      <button class="pill wide" id="clearCart">Clear cart</button>
+    </div>
+  </dialog>
+
+  <footer>© GenZ Resto Café · Eat. Sip. Vibe.</footer>
+</body>
+</html>
